@@ -15,12 +15,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
+      - uses: android-actions/setup-android@v
+    
+    with:',accept-android-sdk-licenses:True
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.2
-
       - name: Accept SDK licenses and install platform
         run: yes | sdkmanager --licenses > /dev/null; sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
